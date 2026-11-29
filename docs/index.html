@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trader skill - 12 Claude skills that never place an order without your yes</title>
+<meta name="description" content="12 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, backtest a strategy before you risk a dollar, and never place an order without your yes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+a { color: #0e7490; }
+header { background: linear-gradient(160deg, #10162f 0%, #1c2a4a 60%, #23405e 100%); color: #e8eefc; padding: 72px 0 56px; }
+header .wrap { display: flex; flex-direction: column; gap: 12px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badges img { height: 20px; }
+h1 { margin: 8px 0 0; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+header p.sub { font-size: 19px; color: #c8d4ee; margin: 0; max-width: 46em; }
+header p.pitch { font-size: 16px; color: #93a4c6; margin: 0; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.cta a { display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+.cta .main { background: #fbbf24; color: #292008; }
+.cta .alt { background: rgba(255,255,255,.12); color: #e8eefc; border: 1px solid rgba(255,255,255,.25); }
+section { padding: 56px 0; }
+section:nth-of-type(even) { background: #fff; }
+h2 { margin: 0 0 8px; font-size: 26px; }
+.lead { color: #555f7d; margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 18px 14px; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+section:nth-of-type(even) .card { background: #fafafa; }
+.card h3 { margin: 0 0 4px; font-size: 17px; }
+.card .job { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #0e7490; font-weight: 700; margin: 0 0 8px; }
+.card p { margin: 0; font-size: 14.5px; color: #4b5563; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 20px 0 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 18px 52px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: #10162f; color: #fbbf24; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.steps li strong { display: block; font-size: 16px; }
+.steps li span { color: #555f7d; font-size: 14.5px; }
+.flow { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; background: #10162f; color: #c8d4ee; border-radius: 10px; padding: 20px 22px; margin: 20px 0 0; overflow-x: auto; white-space: pre; }
+.safety { background: #10162f; color: #e8eefc; border-radius: 10px; padding: 26px 28px; }
+.safety h2 { color: #fbbf24; }
+.safety ul { margin: 8px 0 0; padding-left: 20px; }
+.safety li { margin-bottom: 8px; font-size: 15px; }
+.safety .fine { margin: 16px 0 0; font-size: 13.5px; color: #93a4c6; }
+footer { padding: 36px 0 48px; color: #667085; font-size: 14px; }
+footer .wrap { display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: center; }
+pre.copy { background: #10162f; color: #c8d4ee; border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; }
+pre.copy code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <img src="https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests status">
+      <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license">
+      <img src="https://img.shields.io/badge/paper%20trading-default-green.svg" alt="Paper trading default">
+    </div>
+    <h1>The Trader skill</h1>
+    <p class="sub">12 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, backtest a strategy before you risk a dollar, and never place an order without your yes.</p>
+    <p class="pitch">Free, MIT, no signup, no API key. Plain Python that reads public data: SEC EDGAR, the House Clerk, news feeds.</p>
+    <div class="cta">
+      <a class="main" href="https://github.com/moosaalzaabi1/trader-skill/blob/main/QUICKSTART.md">Read the 10-minute quickstart</a>
+      <a class="alt" href="https://github.com/moosaalzaabi1/trader-skill">Star on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The twelve</h2>
+    <p class="lead">Each skill does one job and hands the result to the next. Everything lands in a <code>trader/</code> folder in your project.</p>
+    <div class="grid">
+      <div class="card"><p class="job">Reverse Engineer</p><h3>/trader-copycat</h3><p>Reads an investor's 13F-HR on SEC EDGAR and rebuilds their portfolio as weights you can copy, with what they bought, added, trimmed and sold since last quarter.</p></div>
+      <div class="card"><p class="job">News Monitor</p><h3>/trader-news</h3><p>Watches headlines and SEC filings (8-Ks) for every stock you hold and flags what touches them.</p></div>
+      <div class="card"><p class="job">Budget Manager</p><h3>/trader-budget</h3><p>Sizes every position to your budget, keeps a cash buffer and caps any one stock.</p></div>
+      <div class="card"><p class="job">Pelosi Tracker</p><h3>/trader-pelosi</h3><p>Reads Congress's stock-trade disclosures (House PTRs) as soon as they post, turns each PDF into clean rows and alerts you once per new filing.</p></div>
+      <div class="card"><p class="job">Earnings Analyst</p><h3>/trader-analyst</h3><p>Pulls each company's reported numbers from SEC XBRL: revenue, net income, diluted EPS, margins, growth, plus the latest earnings release.</p></div>
+      <div class="card"><p class="job">Stock Screener</p><h3>/trader-screener</h3><p>Screens companies against your own rules and ranks what passes, with the number and the threshold behind every pass and fail.</p></div>
+      <div class="card"><p class="job">Strategy Tester</p><h3>/trader-backtest</h3><p>Replays a moving-average strategy on a price history and reports what it would have returned, always beside the same numbers for simply buying and holding.</p></div>
+      <div class="card"><p class="job">Risk Manager</p><h3>/trader-risk</h3><p>Checks every proposed order against your limits and blocks anything over them.</p></div>
+      <div class="card"><p class="job">Order Executor</p><h3>/trader-broker</h3><p>Turns an approved order into the exact ticket your brokerage connector receives, and records your yes. It never places anything itself.</p></div>
+      <div class="card"><p class="job">Tax Optimizer</p><h3>/trader-tax</h3><p>Tracks cost-basis lots, gains and losses, tax-loss harvesting candidates and wash sales.</p></div>
+      <div class="card"><p class="job">Price Alerts</p><h3>/trader-alerts</h3><p>Rings when a price target, a stop or the opening bell hits, with the real NYSE calendar.</p></div>
+      <div class="card"><p class="job">Rebalancer</p><h3>/trader-rebalance</h3><p>Brings the portfolio back to its target weights when it drifts past your band.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Install in one paste</h2>
+    <p class="lead">In Claude Code, install the whole pack as a plugin:</p>
+    <pre class="copy"><code>/plugin marketplace add Jakeschincariol/trader-skill
+/plugin install trader-skill@trader-skill</code></pre>
+    <p class="lead" style="margin-top:18px">Or paste this into any Claude chat:</p>
+    <pre class="copy"><code>https://github.com/Jakeschincariol/trader-skill
+
+install skill</code></pre>
+    <p class="lead" style="margin-top:18px">Or copy the skill folders to <code>~/.claude/skills/</code> from the repository. All three are in the <a href="https://github.com/moosaalzaabi1/trader-skill/blob/main/README.md">README</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Your first trade, safely</h2>
+    <p class="lead">The full walkthrough is in the <a href="https://github.com/moosaalzaabi1/trader-skill/blob/main/QUICKSTART.md">QUICKSTART</a>. The short version:</p>
+    <ol class="steps">
+      <li><strong>Copy</strong> <span><code>/trader-copycat</code> reads Berkshire's latest 13F and writes <code>trader/targets.json</code> with the holdings and weights.</span></li>
+      <li><strong>Size</strong> <span><code>/trader-budget</code> turns a $5,000 budget into sized proposals with a cash buffer and a cap on any single stock. Paper mode is on by default.</span></li>
+      <li><strong>Check</strong> <span><code>/trader-risk</code> passes or blocks every proposed order against your limits, with the reason.</span></li>
+      <li><strong>Say yes</strong> <span><code>/trader-broker</code> shows the exact ticket. Nothing goes through until you type yes for that order.</span></li>
+      <li><strong>Prove it first</strong> <span><code>/trader-backtest</code> replays any rule on old prices and shows whether it beat just holding, before a dollar is risked.</span></li>
+    </ol>
+    <div class="flow">copycat -&gt; budget -&gt; risk -&gt; broker        (copy an investor)
+news / pelosi / alerts                     (watch, on a schedule)
+analyst -&gt; screener -&gt; budget -&gt; risk -&gt; broker  (pick your own)
+backtest -&gt; budget -&gt; risk -&gt; broker       (prove a rule on history first)</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="safety">
+      <h2>Safety is the feature</h2>
+      <ul>
+        <li>Paper trading is the default. <code>&quot;paper&quot;: true</code> out of the box.</li>
+        <li>No trade goes through until you type <strong>yes</strong> for that exact order. Only <code>/trader-broker</code> can lead to one, and only after <code>/trader-risk</code> passes it.</li>
+        <li>Brokerage connectors stay on <strong>Needs approval</strong>, never <strong>Always allow</strong>.</li>
+        <li>No options, margin, short selling or leverage unless you turn them on.</li>
+        <li>Keys live in environment variables, never in the chat, the code, or the repo.</li>
+        <li>Every backtest report says it: old prices are not the future. Backtests are hindsight.</li>
+      </ul>
+      <p class="fine">Not financial advice. This is software that reads public data and does arithmetic. It does not know your situation, it cannot see the future, and copying an investor does not copy their results. You can lose money. Decide for yourself, and talk to a licensed professional if you need advice.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Made by <a href="https://opusjake.ai">Jake Schincariol</a>, maintained by <a href="https://github.com/moosaalzaabi1">Moosa Alzaabi</a>.</span>
+    <span>MIT.</span>
+    <span><a href="https://github.com/moosaalzaabi1/trader-skill">GitHub</a> · <a href="https://github.com/moosaalzaabi1/trader-skill/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/moosaalzaabi1/trader-skill/blob/main/SECURITY.md">Security</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
