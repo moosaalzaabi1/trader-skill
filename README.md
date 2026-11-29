@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml)
 
-12 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, backtest a strategy before you risk a dollar, and never place an order without your yes.
+15 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, backtest a strategy before you risk a dollar, keep a journal of every decision, and never place an order without your yes.
 
 Free, MIT, no signup, no API key. The tools are plain Python that read public
 data: SEC EDGAR, the House Clerk, news feeds.
@@ -16,6 +16,9 @@ budget: every dollar sized, a cash buffer kept, no stock over your cap. And the
 craziest one is the Pelosi skill: it reads the stock trades members of Congress
 disclose, the minute the filing posts. The newest one replays your strategy on
 old prices and shows whether it beat just holding, before a dollar is risked.
+Three more keep the record honest: a journal that writes the day down, a
+dividend tracker that warns before a sell steps on an ex-date, and a
+concentration check that shows when five fine stocks are one bet.
 
 And no trade goes through until you say yes. Nothing in this pack can place an
 order on its own. Paper trading is the default.
@@ -57,7 +60,7 @@ in `trader/config.json`
 (`"sec_user_agent": "Your Name you@example.com"`) or in the `SEC_USER_AGENT`
 environment variable.
 
-## The twelve
+## The fifteen
 
 | command | job | what it does |
 | --- | --- | --- |
@@ -73,6 +76,9 @@ environment variable.
 | `/trader-tax` | Tax Optimizer | Tracks cost-basis lots, gains and losses, tax-loss harvesting candidates and wash sales. |
 | `/trader-alerts` | Price Alerts | Rings when a price target, a stop or the opening bell hits, with the real NYSE calendar. |
 | `/trader-rebalance` | Rebalancer | Brings the portfolio back to its target weights when it drifts past your band. |
+| `/trader-journal` | Trade Journal | Writes one entry per trading day into trader/journal.md: what was proposed, what risk said, and what you said yes to. Reads the state files the pack already writes. |
+| `/trader-dividend` | Dividend Tracker | Estimates the dividend income due on what you hold from a schedule you keep current, and warns when a proposed sell lands just before an ex-date. |
+| `/trader-corrcheck` | Concentration Check | Shows what the proposed orders would do to the portfolio's sector weights and flags any sector over the cap, before the batch goes to trader-risk. |
 
 ## How to use it
 
@@ -84,7 +90,9 @@ copycat -> budget -> risk -> broker            (copy an investor)
 news / pelosi / alerts                          (watch, on a schedule)
 analyst -> screener -> budget -> risk -> broker (pick your own)
 backtest -> budget -> risk -> broker            (prove a rule on history first)
-rebalance / tax -> risk -> broker               (maintain)
+rebalance / tax -> corrcheck -> risk -> broker  (maintain)
+dividend -> risk -> broker                       (mind the ex-dates)
+journal                                          (write the day down)
 ```
 
 An example: copying Berkshire Hathaway with $5,000.
@@ -112,6 +120,9 @@ An example: copying Berkshire Hathaway with $5,000.
    **`/trader-alerts`** rings on your price levels.
 6. Every quarter: **`/trader-copycat`** diffs the new 13F against the last one,
    and **`/trader-rebalance`** proposes the trades to match it again.
+7. After the day settles: **`/trader-journal`** writes the day into
+   `trader/journal.md`, and **`/trader-dividend`** can warn that a proposed
+   sell steps on an ex-date before you say yes to it.
 
 ## The tools
 
@@ -134,6 +145,9 @@ python3 trader-broker/ticket.py show                                   # the tic
 python3 trader-tax/lots.py harvest --min-loss 100                      # with wash-sale checks
 python3 trader-alerts/alerts.py clock                                  # NYSE open or closed
 python3 trader-rebalance/rebalance.py --band 5                         # the drift table
+python3 trader-corrcheck/corrcheck.py                                 # sector weights after the orders
+python3 trader-dividend/dividend.py                                    # dividends due, and ex-date warnings
+python3 trader-journal/journal.py                                      # today into trader/journal.md
 ```
 
 ```bash
@@ -151,8 +165,8 @@ arithmetic. It does not know your situation, it cannot see the future, and
 copying an investor does not copy their results. You can lose money. Decide for
 yourself, and talk to a licensed professional if you need advice.
 
-**No trade goes through until you say yes.** Only `/trader-broker` can lead to
-an order, and only after `/trader-risk` passes that exact order and you type yes
+**No trade goes through until you say yes.** Only `/trader-broker` can lead to an
+order, and only after `/trader-risk` passes that exact order and you type yes
 for it in the chat. Set your brokerage tool to "Needs approval" in Claude
 (Customize, Connectors, tool permissions), never "Always allow", so Claude's
 own "Allow once / Deny" card is a second check. No options, margin, short
@@ -165,6 +179,10 @@ variables, never in the chat.
 **Backtests are hindsight.** `/trader-backtest` shows what a rule did on old
 prices, not what it will do next, and every report it prints says so. Past
 performance does not guarantee future results.
+
+**Estimates are estimates.** `/trader-dividend` does arithmetic on a schedule
+you keep current, and `/trader-journal` records what the files say, nothing
+more. Companies change dividend amounts and dates without much notice.
 
 **13F data is old and partial.** Funds file 45 days after each quarter ends, and
 a 13F lists long positions in US-listed stocks and a few related securities:
@@ -182,6 +200,11 @@ anything that matters against your broker before you act on it.
 **Taxes.** `/trader-tax` does the arithmetic on lots and wash-sale windows. It
 is not tax advice.
 
+**Sector labels are a hint, not a measurement.** `/trader-corrcheck` groups
+tickers by the labels you keep in `trader/sectors.json`. Stocks in one sector
+often move together; that is a reason to look closer, not a claim about the
+future.
+
 ## Files
 
 ```
@@ -197,6 +220,9 @@ trader-broker/     SKILL.md, ticket.py, claude_desktop_config.example.json
 trader-tax/        SKILL.md, lots.py, portfolio.example.json
 trader-alerts/     SKILL.md, alerts.py, alerts.example.json
 trader-rebalance/  SKILL.md, rebalance.py
+trader-journal/    SKILL.md, journal.py
+trader-dividend/   SKILL.md, dividend.py, dividends.example.json
+trader-corrcheck/  SKILL.md, corrcheck.py, sectors.example.json
 tests/             unittest suite + offline fixtures
 ```
 
