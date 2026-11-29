@@ -1,0 +1,5 @@
+{
+  "AAPL": {"ex_date": "2027-01-08", "pay_date": "2027-02-12", "amount_per_share": 0.26},
+  "KO": {"ex_date": "2026-12-15", "pay_date": "2026-12-30", "amount_per_share": 0.51},
+  "TSLA": {"ex_date": "2026-11-01", "pay_date": "2026-12-01", "amount_per_share": 0.00}
+}

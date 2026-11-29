@@ -1,0 +1,10 @@
+{
+  "_note": "Example sector labels, coarse on purpose. Copy to trader/sectors.json and extend it; unknown tickers land in Unknown, which is a flag of its own.",
+  "AAPL": "Technology",
+  "MSFT": "Technology",
+  "NVDA": "Technology",
+  "GOOGL": "Communication Services",
+  "KO": "Consumer Staples",
+  "BAC": "Financials",
+  "XOM": "Energy"
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-29",
+  "verdicts": [
+    {"symbol": "AAPL", "side": "buy", "verdict": "PASS", "reasons": []},
+    {"symbol": "KO", "side": "buy", "verdict": "PASS", "reasons": []},
+    {"symbol": "TSLA", "side": "buy", "verdict": "BLOCK", "reasons": ["would put AAPL over the single stock cap", "would dip into the cash buffer"]}
+  ]
+}
