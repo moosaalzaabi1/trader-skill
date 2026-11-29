@@ -1,0 +1,7 @@
+{
+  "cash": 2000,
+  "holdings": {
+    "AAPL": {"qty": 10},
+    "MSFT": {"qty": 5}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-29",
+  "placed": [
+    {"symbol": "AAPL", "side": "buy", "notional": "1250", "yes": true, "yes_at": "10:02"},
+    {"symbol": "KO", "side": "buy", "notional": "708", "yes": true, "yes_at": "10:07"}
+  ]
+}

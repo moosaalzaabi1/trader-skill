@@ -1,0 +1,5 @@
+[
+  {"symbol": "AAPL", "side": "buy", "notional": "1250", "type": "market", "tif": "day"},
+  {"symbol": "KO", "side": "buy", "notional": "708", "type": "market", "tif": "day"},
+  {"symbol": "TSLA", "side": "buy", "notional": "600", "type": "market", "tif": "day"}
+]

@@ -1,0 +1,5 @@
+{
+  "_note": "Example rows, not live data. Copy to trader/dividends.json and keep it current from the company's investor relations page or your broker's record. The skill only knows what is in that file.",
+  "AAPL": {"ex_date": "2027-01-08", "pay_date": "2027-02-12", "amount_per_share": 0.26},
+  "KO": {"ex_date": "2026-12-15", "pay_date": "2026-12-30", "amount_per_share": 0.51}
+}
