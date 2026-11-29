@@ -1,5 +1,7 @@
 # The Trader skill
 
+[![Tests](https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml)
+
 11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.
 
 Free, MIT, no signup, no API key. The tools are plain Python that read public
