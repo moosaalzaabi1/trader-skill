@@ -2,16 +2,20 @@
 
 [![Tests](https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/moosaalzaabi1/trader-skill/actions/workflows/tests.yml)
 
-11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.
+12 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, backtest a strategy before you risk a dollar, and never place an order without your yes.
 
 Free, MIT, no signup, no API key. The tools are plain Python that read public
 data: SEC EDGAR, the House Clerk, news feeds.
+
+New here? [QUICKSTART.md](QUICKSTART.md) is the ten-minute path to your first
+paper trade.
 
 One reverse-engineers the investor you want to copy, straight from their 13F
 filing. Another monitors breaking news on every stock you hold. One manages your
 budget: every dollar sized, a cash buffer kept, no stock over your cap. And the
 craziest one is the Pelosi skill: it reads the stock trades members of Congress
-disclose, the minute the filing posts.
+disclose, the minute the filing posts. The newest one replays your strategy on
+old prices and shows whether it beat just holding, before a dollar is risked.
 
 And no trade goes through until you say yes. Nothing in this pack can place an
 order on its own. Paper trading is the default.
@@ -53,7 +57,7 @@ in `trader/config.json`
 (`"sec_user_agent": "Your Name you@example.com"`) or in the `SEC_USER_AGENT`
 environment variable.
 
-## The eleven
+## The twelve
 
 | command | job | what it does |
 | --- | --- | --- |
@@ -63,6 +67,7 @@ environment variable.
 | `/trader-pelosi` | Pelosi Tracker | Reads Congress's stock-trade disclosures (House PTRs) as soon as they post, turns each PDF into clean rows and alerts you once per new filing. |
 | `/trader-analyst` | Earnings Analyst | Pulls each company's reported numbers from SEC XBRL (revenue, net income, diluted EPS, margins, growth) and its latest earnings release. |
 | `/trader-screener` | Stock Screener | Screens companies against your own rules and ranks what passes. |
+| `/trader-backtest` | Strategy Tester | Replays a moving-average strategy on a price history and reports what it would have returned (total return, CAGR, max drawdown, win rate), always beside the same numbers for simply buying and holding. |
 | `/trader-risk` | Risk Manager | Checks every proposed order against your limits and blocks anything over them. |
 | `/trader-broker` | Order Executor | Turns an approved order into the exact ticket your brokerage connector receives, and records your yes. It never places anything itself. |
 | `/trader-tax` | Tax Optimizer | Tracks cost-basis lots, gains and losses, tax-loss harvesting candidates and wash sales. |
@@ -78,6 +83,7 @@ what the last one wrote:
 copycat -> budget -> risk -> broker            (copy an investor)
 news / pelosi / alerts                          (watch, on a schedule)
 analyst -> screener -> budget -> risk -> broker (pick your own)
+backtest -> budget -> risk -> broker            (prove a rule on history first)
 rebalance / tax -> risk -> broker               (maintain)
 ```
 
@@ -121,6 +127,7 @@ python3 trader-pelosi/ptr.py index --member pelosi                     # her PTR
 python3 trader-pelosi/ptr.py --help                                    # new, fetch, parse
 python3 trader-analyst/facts.py AAPL                                   # quarters, growth, EPS
 python3 trader-screener/screen.py trader/metrics.json --rules trader/rules.json
+python3 trader-backtest/backtest.py trader/history.json --strategy trader-backtest/strategy.example.json
 python3 trader-budget/size.py --budget 5000 --write                    # -> trader/orders.json
 python3 trader-risk/check.py                                           # PASS / BLOCK per order
 python3 trader-broker/ticket.py show                                   # the tickets, READY or not
@@ -155,6 +162,10 @@ selling or leverage unless you turn them on.
 Alpaca's MCP server defaults to its paper account. Keys live in environment
 variables, never in the chat.
 
+**Backtests are hindsight.** `/trader-backtest` shows what a rule did on old
+prices, not what it will do next, and every report it prints says so. Past
+performance does not guarantee future results.
+
 **13F data is old and partial.** Funds file 45 days after each quarter ends, and
 a 13F lists long positions in US-listed stocks and a few related securities:
 no shorts, no cash, no foreign-listed shares. You see what they held, not what they hold today.
@@ -180,6 +191,7 @@ trader-budget/     SKILL.md, size.py, config.example.json, targets.example.json
 trader-pelosi/     SKILL.md, ptr.py
 trader-analyst/    SKILL.md, facts.py, metrics.example.json
 trader-screener/   SKILL.md, screen.py, rules.example.json
+trader-backtest/   SKILL.md, backtest.py, strategy.example.json
 trader-risk/       SKILL.md, check.py
 trader-broker/     SKILL.md, ticket.py, claude_desktop_config.example.json
 trader-tax/        SKILL.md, lots.py, portfolio.example.json

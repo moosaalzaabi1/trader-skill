@@ -1,7 +1,7 @@
 {
   "name": "trader-skill",
-  "description": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.",
-  "version": "1.0.0",
+  "description": "12 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, backtest a strategy before you risk a dollar, and never place an order without your yes.",
+  "version": "1.1.0",
   "author": {
     "name": "Jake Schincariol",
     "url": "https://opusjake.ai"
@@ -16,7 +16,8 @@
     "13f",
     "stock-market",
     "congress-trades",
-    "portfolio"
+    "portfolio",
+    "backtesting"
   ],
   "skills": "./"
 }

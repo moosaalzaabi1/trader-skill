@@ -1,0 +1,7 @@
+{
+  "name": "50/200 day SMA crossover",
+  "type": "sma_cross",
+  "fast": 50,
+  "slow": 200,
+  "initial": 10000
+}
